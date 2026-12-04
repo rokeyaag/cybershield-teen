@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.git/
+.venv/
+venv/
+data/
+*.db
+tests/
+DEVPOST_SUBMISSION.md
+.env

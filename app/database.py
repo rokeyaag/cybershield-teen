@@ -16,7 +16,9 @@ from app.models import ImpactStatsResponse
 
 def get_db_path() -> Path:
     """Return configured SQLite file path and ensure its parent directory exists."""
-    raw = os.getenv("CYBERSHIELD_DB_PATH", "data/cybershield_metrics.db")
+    raw = os.getenv("CYBERSHIELD_DB_PATH", "").strip()
+    if not raw:
+        raw = "/tmp/cybershield_metrics.db" if os.getenv("VERCEL") else "data/cybershield_metrics.db"
     path = Path(raw)
     path.parent.mkdir(parents=True, exist_ok=True)
     return path
