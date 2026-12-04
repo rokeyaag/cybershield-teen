@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberShield Teen — Privacy-First AI Digital Safety Guardian</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230f62fe' d='M32 4L8 14v18c0 15 10.2 26.8 24 30 13.8-3.2 24-15 24-30V14L32 4z'/%3E%3Cpath fill='%23ffffff' d='M28 42l-9-9 3.5-3.5L28 35l13.5-13.5L45 25 28 42z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div id="safe-exit-screen" class="safe-exit-screen hidden" role="dialog" aria-modal="true" aria-label="Study Notes Quick Screen">
+    <div class="container safe-exit-card">
+      <div class="safe-exit-top">
+        <span class="pill">📚 Study Notes — Grade 9 Science &amp; Math</span>
+        <button id="return-app-btn" class="btn btn-secondary small-btn" type="button" data-i18n="returnBtn">
+          Return to CyberShield
+        </button>
+      </div>
+      <h2>Photosynthesis &amp; Quadratic Equations — Quick Revision</h2>
+      <p><strong>1. Photosynthesis Equation:</strong> 6CO₂ + 6H₂O + Light Energy → C₆H₁₂O₆ + 6O₂</p>
+      <p><strong>2. Quadratic Formula:</strong> For ax² + bx + c = 0, x = (-b ± √(b² - 4ac)) / 2a</p>
+      <p class="muted small">Tip: Review flashcards for 15 minutes before practice problems.</p>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🛡️</div>
+        <div>
+          <h1 class="brand-title">CyberShield Teen</h1>
+          <p class="brand-subtitle" data-i18n="tagline">Privacy-First Explainable AI Digital Safety &amp; Wellness Guardian</p>
+        </div>
+      </div>
+
+      <div class="controls" role="toolbar" aria-label="Accessibility and language controls">
+        <span id="ai-mode-badge" class="pill pill-info" aria-live="polite">Checking AI mode…</span>
+        <button id="lang-toggle" class="btn btn-ghost" type="button" aria-label="Switch language between English and Bangla">
+          বাংলা
+        </button>
+        <button id="dyslexia-toggle" class="btn btn-ghost" type="button" aria-pressed="false" data-i18n="dyslexiaBtn">
+          Readable Mode
+        </button>
+        <button id="theme-toggle" class="btn btn-ghost" type="button" aria-pressed="false" data-i18n="themeBtn">
+          High Contrast
+        </button>
+        <button id="quick-exit-btn" class="btn btn-exit" type="button" title="Press Esc anytime to hide screen" data-i18n="quickExitBtn">
+          Quick Exit (Esc)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="trust-strip" aria-label="Privacy guarantees">
+    <div class="container trust-items">
+      <span>🔒 <strong data-i18n="trust1">Zero Message Storage</strong></span>
+      <span>🧹 <strong data-i18n="trust2">Auto PII Redaction</strong></span>
+      <span>🧠 <strong data-i18n="trust3">Explainable AI Evidence</strong></span>
+      <span>💚 <strong data-i18n="trust4">Non-Blaming Teen Support</strong></span>
+    </div>
+  </section>
+
+  <main id="main-content" class="container main-layout">
+    <nav class="tabs" role="tablist" aria-label="Application sections">
+      <button class="tab active" role="tab" aria-selected="true" aria-controls="panel-analyzer" id="tab-analyzer" data-tab="analyzer" data-i18n="tabAnalyzer">
+        Risk Analyzer
+      </button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-wellness" id="tab-wellness" data-tab="wellness" data-i18n="tabWellness">
+        Wellness &amp; Helplines
+      </button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-impact" id="tab-impact" data-tab="impact" data-i18n="tabImpact">
+        Measurable Impact
+      </button>
+    </nav>
+
+    <!-- TAB 1: ANALYZER -->
+    <section id="panel-analyzer" class="tab-panel active" role="tabpanel" aria-labelledby="tab-analyzer">
+      <div class="card">
+        <h2 data-i18n="analyzerHeading">Check a Suspicious Message, Comment, or Link</h2>
+        <p class="muted" data-i18n="analyzerDesc">
+          Paste any DM, SMS, email, or URL below. Personal emails, phone numbers, @handles, and URL tokens are masked before analysis.
+        </p>
+
+        <div class="presets-wrap">
+          <span class="presets-label" data-i18n="presetsLabel">Try a quick demo example:</span>
+          <div id="preset-buttons" class="preset-buttons"></div>
+        </div>
+
+        <div class="context-row">
+          <label for="sender-context-select" class="field-label" data-i18n="contextLabel">Who sent this message or link?</label>
+          <select id="sender-context-select">
+            <option value="unknown_stranger" data-i18n="ctxStranger">Unknown stranger / new account</option>
+            <option value="classmate_peer" data-i18n="ctxPeer">Classmate / peer I know</option>
+            <option value="claimed_support" data-i18n="ctxSupport">Someone claiming to be Support / Admin</option>
+            <option value="group_chat" data-i18n="ctxGroup">Group chat / public comment</option>
+          </select>
+        </div>
+
+        <label for="message-input" class="sr-only" data-i18n="inputLabel">Message or link to check</label>
+        <textarea
+          id="message-input"
+          rows="5"
+          maxlength="4000"
+          placeholder="Paste a suspicious message, comment, or URL here..."
+        ></textarea>
+
+        <div class="action-row">
+          <button id="analyze-btn" class="btn btn-primary" type="button" data-i18n="analyzeBtn">
+            Analyze Safety
+          </button>
+          <button id="clear-btn" class="btn btn-secondary" type="button" data-i18n="clearBtn">
+            Clear
+          </button>
+          <span id="char-count" class="muted small">0 / 4000</span>
+        </div>
+      </div>
+
+      <div id="analysis-error" class="alert alert-error hidden" role="alert"></div>
+
+      <div id="results-area" class="results-area hidden" aria-live="polite">
+        <div class="grid-two">
+          <div class="card score-card">
+            <div class="score-header">
+              <div>
+                <span class="muted small" data-i18n="riskScoreLabel">Safety Risk Score</span>
+                <div class="score-number-row">
+                  <span id="risk-score" class="score-number">0</span>
+                  <span class="score-max">/ 100</span>
+                </div>
+              </div>
+              <span id="severity-badge" class="severity-badge">Safe</span>
+            </div>
+
+            <div class="meter-track" aria-hidden="true">
+              <div id="risk-meter-fill" class="meter-fill"></div>
+            </div>
+
+            <p id="result-summary" class="result-summary"></p>
+
+            <div class="score-actions">
+              <div class="score-btn-group">
+                <button id="speak-btn" class="btn btn-ghost small-btn" type="button" data-i18n="speakBtn">
+                  🔊 Read Aloud
+                </button>
+                <button id="download-brief-btn" class="btn btn-secondary small-btn" type="button" data-i18n="downloadBriefBtn">
+                  📄 Save Safe Report (.txt)
+                </button>
+              </div>
+              <span id="mode-used" class="muted small"></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 data-i18n="categoryHeading">Risk Breakdown by Category</h3>
+            <div id="category-bars" class="category-bars"></div>
+
+            <div class="privacy-box">
+              <h4 data-i18n="privacyPreviewHeading">Privacy Shield: PII Redacted Preview</h4>
+              <p id="pii-badges" class="muted small"></p>
+              <pre id="redacted-preview" class="redacted-preview"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-two">
+          <div class="card">
+            <h3 data-i18n="evidenceHeading">Why It Was Flagged (Explainable AI)</h3>
+            <ul id="evidence-list" class="evidence-list"></ul>
+          </div>
+
+          <div class="card">
+            <h3 data-i18n="checklistHeading">Recommended Safety Steps</h3>
+            <ol id="checklist-list" class="checklist-list"></ol>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="repliesHeading">Empowering Reply &amp; Report Drafts</h3>
+          <p class="muted small" data-i18n="repliesSub">You can copy a calm boundary reply or a ready-to-send report to a trusted adult.</p>
+          <div id="replies-grid" class="replies-grid"></div>
+        </div>
+      </div>
+
+      <div class="card ethics-card">
+        <h3 data-i18n="ethicsHeading">AI Ethics, Privacy &amp; Limitations</h3>
+        <ul class="ethics-list">
+          <li data-i18n="ethics1"><strong>Privacy-by-Design:</strong> Personal emails, phone numbers, @handles, and URL tokens are masked before AI analysis, and message text is never saved.</li>
+          <li data-i18n="ethics2"><strong>Human-in-the-Loop:</strong> Risk scores explain detected clues transparently, but AI is an assistant—not legal, medical, or law-enforcement advice.</li>
+          <li data-i18n="ethics3"><strong>Fairness &amp; Caution:</strong> Automated models can occasionally miss sarcasm or flag benign words; if you feel unsafe, always trust your instincts and talk to a trusted adult.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB 2: WELLNESS & HELPLINES -->
+    <section id="panel-wellness" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-wellness">
+      <div class="card">
+        <h2 data-i18n="wellnessHeading">Private Digital Wellness Check-In</h2>
+        <p class="muted" data-i18n="wellnessDesc">
+          Nothing you select here is saved or tracked. Tell us how you feel so we can share calm grounding steps and trusted helplines.
+        </p>
+
+        <div class="grid-two form-grid">
+          <div>
+            <label for="feeling-select" class="field-label" data-i18n="feelingLabel">How are you feeling right now?</label>
+            <select id="feeling-select">
+              <option value="anxious" data-i18n="feelAnxious">Anxious or overwhelmed</option>
+              <option value="upset" data-i18n="feelUpset">Hurt or upset</option>
+              <option value="pressured" data-i18n="feelPressured">Pressured or scared</option>
+              <option value="confused" data-i18n="feelConfused">Unsure / confused</option>
+              <option value="okay" data-i18n="feelOkay">Okay, just checking</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="incident-select" class="field-label" data-i18n="incidentLabel">What kind of situation happened?</label>
+            <select id="incident-select">
+              <option value="cyberbullying" data-i18n="incBullying">Cyberbullying / mean comments</option>
+              <option value="scam_phishing" data-i18n="incScam">Suspicious link / scam</option>
+              <option value="coercion_grooming" data-i18n="incCoercion">Pressure for photos / secrecy</option>
+              <option value="impersonation" data-i18n="incImpersonation">Fake account / impersonation</option>
+              <option value="other" data-i18n="incOther">Something else</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="wellness-btn" class="btn btn-primary" type="button" data-i18n="wellnessBtn">
+          Get Support &amp; Helplines
+        </button>
+      </div>
+
+      <div id="wellness-error" class="alert alert-error hidden" role="alert"></div>
+
+      <div id="wellness-results" class="hidden">
+        <div class="card affirmation-card">
+          <p id="wellness-affirmation" class="affirmation-text"></p>
+        </div>
+
+        <div class="grid-two">
+          <div class="card">
+            <h3 data-i18n="groundingHeading">60-Second Grounding Exercise</h3>
+            <ul id="grounding-list" class="evidence-list"></ul>
+          </div>
+          <div class="card">
+            <h3 data-i18n="nextStepsHeading">Practical Next Steps</h3>
+            <ol id="wellness-steps" class="checklist-list"></ol>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="helplinesHeading">Free &amp; Confidential Helplines</h3>
+          <div id="helplines-grid" class="helplines-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MEASURABLE IMPACT -->
+    <section id="panel-impact" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-impact">
+      <div class="card">
+        <div class="impact-header">
+          <div>
+            <h2 data-i18n="impactHeading">Measurable Safety Impact (Zero-PII Analytics)</h2>
+            <p class="muted" data-i18n="impactDesc">
+              SQLite stores only anonymous category &amp; score counts—never messages, links, or user identities.
+            </p>
+          </div>
+          <div class="impact-actions">
+            <button id="refresh-impact-btn" class="btn btn-secondary" type="button" data-i18n="refreshBtn">
+              Refresh Stats
+            </button>
+            <button id="export-impact-btn" class="btn btn-secondary" type="button" data-i18n="exportImpactBtn">
+              Export JSON
+            </button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="muted small" data-i18n="kpiScans">Total Checks Run</span>
+            <strong id="kpi-total-scans" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="muted small" data-i18n="kpiThreats">Threats Flagged</span>
+            <strong id="kpi-threats" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="muted small" data-i18n="kpiAvg">Average Risk Score</span>
+            <strong id="kpi-avg" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="muted small" data-i18n="kpiPii">PII Items Masked</span>
+            <strong id="kpi-pii" class="kpi-value">0</strong>
+          </div>
+        </div>
+
+        <div class="grid-two" style="margin-top: 1.25rem;">
+          <div class="card inner-card">
+            <h3 data-i18n="impactCats">Detections by Category</h3>
+            <div id="impact-categories" class="category-bars"></div>
+          </div>
+          <div class="card inner-card">
+            <h3 data-i18n="impactSev">Detections by Severity</h3>
+            <div id="impact-severities" class="category-bars"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p data-i18n="footerText">
+        Built for Teens in AI Global Challenge 2027 (Track: AI for Health, Safety &amp; Inclusion) • Ethical, Privacy-First AI
+      </p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
