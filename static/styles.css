@@ -562,3 +562,66 @@ body.high-contrast .btn-ghost[aria-pressed="true"] {
   color: var(--muted);
   font-size: 0.88rem;
 }
+
+.btn-exit {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #b91c1c;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.86rem;
+}
+
+.btn-exit:hover {
+  background: #b91c1c;
+}
+
+.safe-exit-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 9999;
+  padding: 3rem 1rem;
+  overflow-y: auto;
+}
+
+.safe-exit-card {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.safe-exit-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.context-row {
+  margin-bottom: 0.9rem;
+}
+
+.score-btn-group,
+.impact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ethics-card {
+  border-left: 5px solid var(--primary);
+}
+
+.ethics-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
